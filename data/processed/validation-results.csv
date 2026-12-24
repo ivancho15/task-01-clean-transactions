@@ -1,0 +1,4 @@
+case_id,expected,observed,status,evidence
+TC-01,525 reconciled; no null line_total; returned=1 -> 0.0,"input=525, accepted=483, dups=25, quarantine=17, reconciled=True",PASS,"retail-sales-clean.csv, quality-log.csv, TC-01 cell"
+TC-02,0 rows when empty; ValueError if unit_price missing,"empty_summary={'input_rows': 0, 'accepted_rows': 0, 'exact_duplicates': 0, 'quarantined_rows': 0, 'reconciled': True} | error=Missing requered columns: ['unit_price']",PASS,TC-02 cell
+TC-03,"1 dup, 2 quarantine, 1 accepted with line_total=0.0","input=4, accepted=1, dups=1, quarantine=2, returned_line_total=0.0",PASS,TC-03 cell
